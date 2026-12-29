@@ -14,11 +14,23 @@
         background: #2c6a2a; color: #fff; cursor: pointer; max-width: 90vw;
       }
       #wejdz:disabled { background: #24262acc; font-size: 16px; padding: 12px 20px; cursor: default; pointer-events: none; }
+      #raport {
+        position: fixed; right: 16px; top: 16px; z-index: 6; width: min(420px, 86vw); padding: 14px; border-radius: 14px;
+        background: #2b2118f2; color: #fff; font: 500 15px system-ui, sans-serif;
+      }
+      #raport p { margin: 0 0 8px; }
+      #raport textarea { width: 100%; height: 130px; box-sizing: border-box; font: 12px monospace; }
+      #raport button { margin-top: 8px; font: 700 18px system-ui, sans-serif; padding: 12px 20px; border: 0; border-radius: 10px; background: #2f74d0; color: #fff; }
     </style>
-    <script type="module" crossorigin src="./assets/index-C5DKVYT4.js"></script>
+    <script type="module" crossorigin src="./assets/index-C5VFb41i.js"></script>
   </head>
   <body>
     <div id="scene-container"></div>
     <button id="wejdz" disabled>Wczytuję…</button>
+    <div id="raport" hidden>
+      <p><b>Raport z gogli.</b> Skopiuj go i wklej w rozmowie z Claude'em. Strona sama nic nie wysyła.</p>
+      <textarea readonly aria-label="Raport z gogli"></textarea>
+      <button type="button">Kopiuj raport</button>
+    </div>
   </body>
 </html>
