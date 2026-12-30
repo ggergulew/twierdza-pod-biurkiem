@@ -1,1 +1,0 @@
-import{a8 as n,a7 as t,a6 as i,b4 as s}from"./index-Co90d46l.js";import{d as a}from"./types-BstSlzYB.js";function d(r,e){r.registerComponent(n).registerComponent(t).registerComponent(i).registerSystem(s,{priority:-1,configData:e?a({showWireFrame:e.showWireFrame}):void 0})}export{d as install};
