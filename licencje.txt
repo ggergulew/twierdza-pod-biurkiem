@@ -1,3 +1,7 @@
+=== Voices / Głosy
+All soldier voices in this game are machine-generated (text-to-speech: Supertonic 3 by Supertone, Kokoro-82M).
+Wszystkie głosy żołnierzyków w tej grze wygenerował komputer (synteza mowy: Supertonic 3, Kokoro-82M).
+
 === peerjs
 Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
