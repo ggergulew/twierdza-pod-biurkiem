@@ -13,17 +13,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Klucz podpisu
-        env:
-          KLUCZ: ${{ secrets.KLUCZ }}
-        run: |
-          if [ -z "$KLUCZ" ]; then echo "::error::Brakuje sekretu KLUCZ. Dodaj go w Settings, Secrets and variables, Actions."; exit 1; fi
-          printf '%s' "${KLUCZ#*:}" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/android.keystore"
+      - run: |
+          keytool -genkeypair -keystore "$RUNNER_TEMP/android.keystore" -storetype PKCS12 -alias android -keyalg RSA -validity 30 -storepass proba123 -dname CN=proba
       - name: Narzędzia Androida
         run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" > /dev/null
       - name: Budowa i podpis
         env:
-          KLUCZ: ${{ secrets.KLUCZ }}
+          KLUCZ: proba123:x
           NUMER: ${{ github.run_number }}
         run: |
           export KLUCZ_HASLO="$(printf '%s' "${KLUCZ%%:*}" | tr -d '[:space:]')"
