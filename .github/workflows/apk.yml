@@ -1,0 +1,41 @@
+# Przycisk „Run workflow” w zakładce Actions buduje podpisany APK gry na Meta Quest.
+name: Zbuduj APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: apk
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Klucz podpisu
+        env:
+          KLUCZ: ${{ secrets.KLUCZ }}
+        run: |
+          if [ -z "$KLUCZ" ]; then echo "::error::Brakuje sekretu KLUCZ. Dodaj go w Settings, Secrets and variables, Actions."; exit 1; fi
+          printf '%s' "${KLUCZ#*:}" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/android.keystore"
+      - name: Narzędzia Androida
+        run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" > /dev/null
+      - name: Budowa i podpis
+        env:
+          KLUCZ: ${{ secrets.KLUCZ }}
+          NUMER: ${{ github.run_number }}
+        run: |
+          export KLUCZ_HASLO="$(printf '%s' "${KLUCZ%%:*}" | tr -d '[:space:]')"
+          echo "::add-mask::$KLUCZ_HASLO"
+          KLUCZ_PLIK="$RUNNER_TEMP/android.keystore" WERSJA=$((NUMER + 1)) apk/zbuduj.sh
+      - name: Czy strona potwierdza ten APK
+        run: |
+          ODCISK=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs apk/build/*.apk | sed -n 's/.*SHA-256 digest: //p' | head -1)
+          if curl -fsS https://ggergulew.github.io/.well-known/assetlinks.json | tr -d ':' | grep -qi "$ODCISK"; then echo "Strona potwierdza ten APK."
+          else echo "::warning::Na https://ggergulew.github.io/.well-known/assetlinks.json nie ma odcisku tego klucza. Gra z APK się nie uruchomi."; fi
+      - uses: actions/upload-artifact@v7
+        with:
+          path: apk/build/*.apk
+          archive: false
+          if-no-files-found: error
