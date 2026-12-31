@@ -31,11 +31,11 @@ jobs:
           KLUCZ_PLIK="$RUNNER_TEMP/android.keystore" WERSJA=$((NUMER + 1)) apk/zbuduj.sh
       - name: Czy strona potwierdza ten APK
         run: |
-          ODCISK=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs apk/build/*.apk | sed -n 's/.*SHA-256 digest: //p' | head -1)
+          ODCISK=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs apk/build/twierdza-*.apk | sed -n 's/.*SHA-256 digest: //p' | head -1)
           if curl -fsS https://ggergulew.github.io/.well-known/assetlinks.json | tr -d ':' | grep -qi "$ODCISK"; then echo "Strona potwierdza ten APK."
           else echo "::warning::Na https://ggergulew.github.io/.well-known/assetlinks.json nie ma odcisku tego klucza. Gra z APK się nie uruchomi."; fi
       - uses: actions/upload-artifact@v7
         with:
-          path: apk/build/*.apk
+          path: apk/build/twierdza-*.apk
           archive: false
           if-no-files-found: error

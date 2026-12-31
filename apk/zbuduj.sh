@@ -26,8 +26,8 @@ grep -q 'targetSdkVersion 34' app/build.gradle
 chmod +x gradlew
 ./gradlew --no-daemon -q assembleRelease
 N="$ANDROID_HOME/build-tools/35.0.0"; APK="$TU/build/twierdza-pod-biurkiem-$WERSJA.apk"
-"$N/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$B/wyrownany.apk"
-"$N/apksigner" sign --ks "$KLUCZ_PLIK" --ks-key-alias android --ks-pass env:KLUCZ_HASLO --out "$APK" "$B/wyrownany.apk"
+"$N/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$B/projekt/wyrownany.apk"
+"$N/apksigner" sign --ks "$KLUCZ_PLIK" --ks-key-alias android --ks-pass env:KLUCZ_HASLO --out "$APK" "$B/projekt/wyrownany.apk"
 "$N/apksigner" verify --print-certs "$APK" | grep 'SHA-256'
 "$N/aapt" dump badging "$APK" | grep -E '^package|sdkVersion|targetSdkVersion|^application-label:'
 echo "GOTOWE: $APK"
