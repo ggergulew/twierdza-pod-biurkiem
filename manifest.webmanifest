@@ -1,0 +1,17 @@
+{
+  "id": "/twierdza-pod-biurkiem/",
+  "name": "Twierdza Pod Biurkiem",
+  "short_name": "Twierdza",
+  "description": "Plastikowe żołnierzyki bronią kubełka klocków w Twoim pokoju.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#d9cdb8",
+  "theme_color": "#2c6a2a",
+  "icons": [
+    { "src": "ikony/ikona-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "ikony/ikona-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "ikony/ikona-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

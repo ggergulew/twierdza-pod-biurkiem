@@ -1,0 +1,3 @@
+*.keystore
+haslo*
+apk/build/
